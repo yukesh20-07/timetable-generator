@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>College Timetable Generator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>College Timetable Generator</h1></header>
+<main>
+<div class="no-print">
+  <details><summary>Week and periods</summary>
+    <label>Working days <select id="days"><option value="5">Monday to Friday</option><option value="6">Monday to Saturday</option></select></label>
+    <div class="scroll"><table id="periods"></table></div><button data-add="periods">Add period</button></details>
+  <details><summary>Teachers</summary><div class="scroll"><table id="teachers"></table></div><button data-add="teachers">Add teacher</button></details>
+  <details><summary>Rooms</summary><div class="scroll"><table id="rooms"></table></div><button data-add="rooms">Add room</button></details>
+  <details><summary>Subjects</summary><div class="scroll"><table id="subjects"></table></div><button data-add="subjects">Add subject</button></details>
+  <div class="bar">
+    <button id="generate" class="main">Generate timetable</button>
+    <label><input type="checkbox" id="backtrack" checked> Use backtracking</label>
+    <button id="undo">Undo</button><button id="redo">Redo</button><button id="reset">Reset to generated</button>
+    <button id="print">Print</button><button id="csv">Download CSV</button><button id="image">Download image</button>
+    <button id="sample">Load sample data</button>
+    <label>View by <select id="view"><option value="class">Class</option><option value="teacher">Teacher</option><option value="room">Room</option></select></label>
+  </div>
+  <p id="msg" role="status">Generate a timetable, then drag cards to adjust it. Locked cards stay put.</p>
+  <ul id="unfilled"></ul>
+  <h2>Waiting to be placed</h2><div id="tray"></div>
+</div>
+<div id="output"></div>
+<div class="no-print"><h2>Clashes</h2><ul id="clashes"></ul><h2>Statistics</h2><div id="stats"></div></div>
+</main>
+<script src="scheduler.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
